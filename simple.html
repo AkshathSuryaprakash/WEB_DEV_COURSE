@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Module 5 Demo</title>
+
+  <!-- Example of Internal CSS -->
+  <style>
+    /* ===================
+       CSS VARIABLES
+    =================== */
+    :root {
+      --primary: #2563eb;
+      --secondary: #f1f5f9;
+      --text: #1e293b;
+      --radius: 8px;
+      --pad: 1rem;
+    }
+
+    /* Universal reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--secondary);
+      color: var(--text);
+      line-height: 1.6;
+      padding: var(--pad);
+    }
+
+    h1, h2 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ===================
+       COLORS & TEXT
+    =================== */
+    .color-demo {
+      background: linear-gradient(135deg, #2563eb, #9333ea);
+      color: white;
+      padding: var(--pad);
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+
+    .font-demo {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    /* ===================
+       BOX MODEL
+    =================== */
+    .box {
+      background: white;
+      padding: 1rem;
+      margin: 1rem 0;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+    }
+
+    /* ===================
+       DISPLAY
+    =================== */
+    .inline-demo span {
+      display: inline;
+      background: yellow;
+    }
+
+    .block-demo div {
+      display: block;
+      background: pink;
+      margin: 0.3rem 0;
+    }
+
+    /* ===================
+       POSITIONING
+    =================== */
+    .position-demo {
+      position: relative;
+      height: 150px;
+      background: #e0e7ff;
+      margin-bottom: 1rem;
+    }
+    .absolute-box {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: white;
+      padding: 0.5rem;
+      border-radius: var(--radius);
+    }
+
+    /* ===================
+       FLEXBOX
+    =================== */
+    .flex-demo {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+    .flex-demo div {
+      background: #fff;
+      padding: 1rem;
+      border: 1px solid #ccc;
+      border-radius: var(--radius);
+    }
+
+    /* ===================
+       GRID
+    =================== */
+    .grid-demo {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .grid-demo div {
+      background: #fff;
+      padding: 1rem;
+      text-align: center;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* ===================
+       RESPONSIVE
+    =================== */
+    @media (max-width: 600px) {
+      body { background: #fef3c7; }
+      .grid-demo { grid-template-columns: 1fr; }
+    }
+
+    /* ===================
+       TRANSITIONS & ANIMATIONS
+    =================== */
+    .transition-demo {
+      width: 100px;
+      height: 100px;
+      background: var(--primary);
+      border-radius: var(--radius);
+      transition: transform 0.3s, background 0.3s;
+      margin: 1rem 0;
+    }
+    .transition-demo:hover {
+      transform: scale(1.2);
+      background: #9333ea;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    .animation-demo {
+      width: 80px;
+      height: 80px;
+      background: #f43f5e;
+      border-radius: 50%;
+      animation: bounce 2s infinite;
+      margin: 1rem auto;
+    }
+
+  </style>
+</head>
+<body>
+<h1>CSS Module 5: Styling Demo</h1>
+<p style="color: green;">This is an inline CSS example (text in green).</p>
+
+<!-- COLORS & FONTS -->
+<section class="color-demo">
+  <h2>Colors & Gradients</h2>
+  <p>This section uses a gradient background.</p>
+</section>
+<p class="font-demo">This is styled text with Georgia font.</p>
+
+<!-- BOX MODEL -->
+<div class="box">
+  <h2>Box Model</h2>
+  <p>This box has padding, margin, and border applied.</p>
+</div>
+
+<!-- DISPLAY -->
+<div class="inline-demo">
+  <h2>Display: Inline</h2>
+  <span>One</span> <span>Two</span> <span>Three</span>
+</div>
+<div class="block-demo">
+  <h2>Display: Block</h2>
+  <div>A</div><div>B</div><div>C</div>
+</div>
+
+<!-- POSITIONING -->
+<div class="position-demo">
+  <h2>Positioning</h2>
+  <div class="absolute-box">Absolute Box</div>
+</div>
+
+<!-- FLEXBOX -->
+<h2>Flexbox</h2>
+<div class="flex-demo">
+  <div>Flex 1</div>
+  <div>Flex 2</div>
+  <div>Flex 3</div>
+</div>
+
+<!-- GRID -->
+<h2>CSS Grid</h2>
+<div class="grid-demo">
+  <div>Grid 1</div>
+  <div>Grid 2</div>
+  <div>Grid 3</div>
+</div>
+
+<!-- TRANSITIONS & ANIMATIONS -->
+<h2>Transition</h2>
+<div class="transition-demo"></div>
+
+<h2>Animation</h2>
+<div class="animation-demo"></div>
+</body>
+</html>
